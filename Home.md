@@ -23,7 +23,7 @@ Does the [any language] Team have an active Twitter (or Facebook, etc.) account?
 # Current Status
 Search prototype has been upgraded to use Ubuntu 17.04 and Elasticsearch 5.4.
 
-# What the import Videos script does
+# What the import script does
 Script scrapes contents from http://wiki.linguisticteam.org/w/Video_Repository and imports their metadata and their English subtitles (focused on English for the time being) into an Elasticsearch index. The subtitles are stored as attachments.  A preliminary search on keywords using a JSON aware front end for Elasticsearch (e.g. sense.qbox.io/gist) such as RBE, creativity, humanity, Venus, Jacque Fresco, Zeitgeist yield promising results from the title, description and file contents (along with the timestamp at which the word is found). 
 
 An index (equivalent to a database) containing data for 304 videos takes up 40.3 mb. This hasn't been tested for performance or optimised but it does the job for a prototype. 
