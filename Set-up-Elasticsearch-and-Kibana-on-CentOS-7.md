@@ -77,11 +77,6 @@ and add the following:
     http.cors.allow-origin: /.*/  
     http.cors.allow-credentials: true
     node.max_local_storage_nodes: 1
-    index.number_of_shards: 2
-    index.number_of_replicas: 0
-    index.fielddata.cache: node
-    indices.fielddata.cache.size: 90%
-    index.merge.scheduler.max_thread_count: 1
     gateway.expected_nodes: 1
 
 * change the network host as appropriate (can use environment variable)
@@ -97,6 +92,7 @@ and add the following:
 * https://www.elastic.co/guide/en/elasticsearch/reference/current/settings.html
 * https://www.elastic.co/guide/en/elasticsearch/reference/current/important-settings.html
 * see https://www.elastic.co/guide/en/elasticsearch/reference/current/rpm.html if you want elasticsearch to log to the systemd journal (or you can look at /var/log/elasticsearch/elasticsearch.log)
+* When indices are created, consider the number of shards, replicas, fielddata.cache and index.merge.scheduler.max_thread_count. These used to be set in the yml but index level settings can no longer be set on the nodes.
 
 Take a backup of limits.conf
 
@@ -190,5 +186,3 @@ Start Kibana
 Check the status of Kibana 
 
     systemctl status kibana.service
-
-got to this stage but either my VM didn't have enough RAM to test that the setup was stable or I've done something else wrong in elasticsearch.yml... TBC!
