@@ -88,9 +88,9 @@ and add the following:
 * discovery.zen.ping.unicast.hosts: ["IP ADDRESS"]
 * discovery.zen.minimum_master_nodes: 1 (adjust this accordingly to the minimum number of master n odes)
 * set the number of expected nodes by updating gateway.expected_nodes: 1
-* for spinning platter disk drives, index.merge.scheduler.max_thread_count: 1 (see https://www.elastic.co/guide/en/elasticsearch/reference/5.4/index-modules-merge.html#merge-scheduling for other)
 * https://www.elastic.co/guide/en/elasticsearch/reference/current/settings.html
 * https://www.elastic.co/guide/en/elasticsearch/reference/current/important-settings.html
+* https://www.elastic.co/guide/en/elasticsearch/reference/5.4/index-modules-merge.html#merge-scheduling
 * see https://www.elastic.co/guide/en/elasticsearch/reference/current/rpm.html if you want elasticsearch to log to the systemd journal (or you can look at /var/log/elasticsearch/elasticsearch.log)
 * When indices are created, consider the number of shards, replicas, fielddata.cache and index.merge.scheduler.max_thread_count. These used to be set in the yml but index level settings can no longer be set on the nodes.
 
@@ -141,6 +141,8 @@ Start Elasticsearch
 Check the status of Elasticsearch
 
     systemctl status elasticsearch.service
+
+You can also check /var/log/elasticsearch/elasticsearch.log
 
 Note about ports: Port 9200 is needed to do queries against elasticsearch, port 5601 is needed for Kibana and port 9100 is needed if you want to use the head plugin
 
